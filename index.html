@@ -117,6 +117,7 @@ textarea.copy{width:100%;height:160px;font-size:14px;margin-top:8px;-webkit-user
 .score{font-size:40px;text-align:center;flex:none;padding-top:12px;min-height:60px}
 .muted{opacity:.35}
 .coachonly{display:none}
+.hidden{display:none!important}
 body.coach .coachonly{display:inline-block}
 @media (orientation:portrait){.choices{grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr}}
 @media (max-width:700px){.huge{font-size:140px}.grow{font-size:90px;min-height:135px}.chips button{min-width:64px;height:76px;line-height:76px;font-size:44px}.sent button{font-size:50px}.syl button{font-size:80px}.choice{font-size:56px}.tile .pic{font-size:56px}.tile{font-size:24px}.nav{width:70px;height:70px;line-height:70px;font-size:36px}.card{margin:0 8px}.pic{font-size:80px;min-height:96px}.example .em{font-size:60px}.example .w{font-size:44px}.forms{font-size:38px}}
@@ -199,6 +200,7 @@ body.coach .coachonly{display:inline-block}
       <div class="sent" id="sWords"></div>
       <div class="ctl">
         <button class="round" id="sSlow" aria-label="كلمة كلمة">🐢</button>
+        <button class="round hidden" id="sAI" aria-label="جملة جديدة">✨</button>
         <button class="round add" id="sPlay" aria-label="اسمعي الجملة">▶</button>
       </div>
     </div>
@@ -327,7 +329,45 @@ var S = [
  [["نَشْرَبُ","الشّايَ","مَعَ","العائِلَة"],"🍵👨‍👩‍👧‍👦",3],
  [["أَشْتَري","الخُبْزَ","وَالحَليبَ","مِنَ","السّوق"],"🍞🥛",3],
  [["القَمَرُ","جَميلٌ","في","اللَّيْل"],"🌙",3]
+ /* added 2026-12-28: everyday life, family, food, faith, weather. Level is set from the word count below. */
+ ,[["هَذا","شاي"],"🍵"],[["هَذا","خُبْز"],"🍞"],[["هَذا","ماء"],"💧"],[["هَذا","تَمْر"],"🌴"],[["هَذا","حَليب"],"🥛"],
+ [["هَذا","مِفْتاح"],"🔑"],[["هَذا","هاتِف"],"☎️"],[["هَذا","سَرير"],"🛏️"],[["هَذِهِ","سَيّارَة"],"🚗"],[["هَذِهِ","قِطَّة"],"🐈"],
+ [["هَذِهِ","وَرْدَة"],"🌹"],[["هَذِهِ","تُفّاحَة"],"🍎"],[["هَذِهِ","شَجَرَة"],"🌳"],[["هَذِهِ","بَقَرَة"],"🐄"],
+ [["أَنا","بِخَيْر"],"😊"],[["سُبْحانَ","الله"],"📿"],[["صَباحُ","الخَيْر"],"🌅"],[["مَساءُ","الخَيْر"],"🌙"],
+ [["أَهْلاً","وَسَهْلاً"],"👋"],[["شُكْراً","جَزيلاً"],"🙏"],[["الجَوُّ","جَميل"],"☀️"],[["الوَرْدَةُ","حَمْراء"],"🌹"],
+ [["السَّماءُ","زَرْقاء"],"🌤️"],[["البَيْتُ","كَبير"],"🏠"],[["القِطَّةُ","صَغيرَة"],"🐈"],[["الشّايُ","لَذيذ"],"🍵"],
+ [["الطِّفْلُ","نائِم"],"👶💤"],[["الوَلَدُ","سَعيد"],"👦😊"],[["البابُ","مُغْلَق"],"🚪🔒"],[["الطَّعامُ","جاهِز"],"🍲"],
+ [["الهاتِفُ","يَرِنّ"],"☎️"],
+ [["أَنا","أُحِبُّ","الشّاي"],"🍵❤️"],[["أَنا","أَشْرَبُ","الماء"],"💧"],[["أَنا","آكُلُ","الخُبْز"],"🍞"],
+ [["أُمّي","في","البَيْت"],"👩🏠"],[["أَبي","في","العَمَل"],"👨💼"],[["الوَلَدُ","يَشْرَبُ","الحَليب"],"👦🥛"],
+ [["البِنْتُ","تَأْكُلُ","التُّفّاحَة"],"👧🍎"],[["القِطَّةُ","تَنامُ","عَلى","السَّرير"],"🐈🛏️"],
+ [["الطِّفْلُ","يَلْعَبُ","في","البَيْت"],"👶🏠"],[["الشَّمْسُ","تُشْرِقُ","صَباحاً"],"🌅"],
+ [["المَطَرُ","يَنْزِلُ","مِنَ","السَّماء"],"🌧️"],[["السَّيّارَةُ","أَمامَ","البَيْت"],"🚗🏠"],
+ [["أَذْهَبُ","إِلى","الطَّبيب"],"🏥"],[["أَشْرَبُ","الدَّواءَ","كُلَّ","يَوْم"],"💊"],[["أَزورُ","جيراني","اليَوْم"],"🏘️"],
+ [["أَتَّصِلُ","بِابْنَتي"],"☎️👧"],[["أَطْبُخُ","الطَّعامَ","لِلْعائِلَة"],"🍲"],[["أُحِبُّ","أَحْفادي","كَثيراً"],"👵❤️"],
+ [["أَقْرَأُ","القُرْآنَ","الكَريم"],"📖🕌"],[["أَتَوَضَّأُ","لِلصَّلاة"],"💧🕌"],[["نُصَلّي","في","المَسْجِد"],"🕌"],
+ [["رَمَضانُ","شَهْرٌ","كَريم"],"🌙"],[["العيدُ","يَوْمٌ","سَعيد"],"🎉"],[["أَشْتَري","الخُضارَ","مِنَ","السّوق"],"🥕🛒"],
+ [["البُرْتُقالُ","حُلْوٌ","وَلَذيذ"],"🍊"],[["الماءُ","مُهِمٌّ","لِلْجِسْم"],"💧"],[["أَمْشي","في","الحَديقَة"],"🌳🚶"],
+ [["الوَلَدُ","يَذْهَبُ","إِلى","المَدْرَسَة"],"👦🏫"],[["البِنْتُ","تَكْتُبُ","بِالقَلَم"],"👧✏️"],
+ [["أَنا","أَكْتُبُ","اسْمي"],"✍️"],[["الجَدَّةُ","تَحْكي","قِصَّة"],"👵📖"],[["اليَوْمُ","يَوْمُ","الجُمُعَة"],"🕌"],
+ [["القَهْوَةُ","ساخِنَةٌ","جِدّاً"],"☕🔥"],[["أَغْسِلُ","يَدَيَّ","بِالماء"],"🙌💧"],[["أَلْبَسُ","الثَّوْبَ","الجَديد"],"👗"],
+ [["قُلْ","هُوَ","اللهُ","أَحَد"],"📖"],[["اللّهُمَّ","اغْفِرْ","لي","وَلِوالِدَيَّ"],"🤲"],
+ [["الحَمْدُ","لِلّهِ","رَبِّ","العالَمين"],"🤲"],
+ [["أَنا","أَتَعَلَّمُ","القِراءَةَ","وَالكِتابَةَ","كُلَّ","يَوْم"],"👵📖"],
+ [["أَشْرَبُ","كوباً","مِنَ","الشّايِ","في","الصَّباح"],"🍵🌅"],
+ [["ذَهَبَتْ","أُمّي","إِلى","السّوقِ","وَاشْتَرَتْ","خُبْزاً"],"👩🛒🍞"],
+ [["الأَطْفالُ","يَلْعَبونَ","في","الحَديقَةِ","مَعَ","أَصْدِقائِهِم"],"👧👦🌳"],
+ [["أُحِبُّ","أَنْ","أَجْلِسَ","مَعَ","عائِلَتي"],"👨‍👩‍👧‍👦❤️"],
+ [["يَنْزِلُ","المَطَرُ","في","فَصْلِ","الشِّتاء"],"🌧️"],
+ [["الشَّمْسُ","حارَّةٌ","جِدّاً","في","الصَّيْف"],"☀️"],
+ [["زُرْتُ","ابْنَتي","وَأَكَلْنا","الغَداءَ","مَعاً"],"👩‍👧🍲"],
+ [["أَنا","فَخورَةٌ","بِنَفْسي","لِأَنّي","أَقْرَأ"],"👵⭐"],
+ [["كُلَّ","صَباحٍ","أَسْقي","الزُّهورَ","في","الحَديقَة"],"🌼💧"],
+ [["قالَ","الطَّبيبُ","اشْرَبي","الماءَ","كَثيراً"],"🏥💧"]
 ];
+// level from length: 2 words = 1, 3-4 words = 2, 5 or more = 3
+S.forEach(function(x){ var n = x[0].length; x[2] = n <= 2 ? 1 : (n <= 4 ? 2 : 3); });
+var S_BUILTIN = S.length;
 
 var SAY = {
  welcome:"أَهْلاً وَسَهْلاً. اخْتاري ما تُريدين.",
@@ -349,6 +389,7 @@ var KEY = "arabicApp.v1", st = {};
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ st = {}; }
 var DEF = {stars:{}, letter:0, hl:1, bw:0, si:0, ww:0, wstars:{}, built:{}, sent:{}, quiz:{}, recent:[], hk:{}, days:{}, last:0, cn:0};
 for (var dk in DEF) if (st[dk] === undefined) st[dk] = DEF[dk];
+(st.extra || []).forEach(function(x){ var n = x[0].length; S.push([x[0], x[1], n <= 2 ? 1 : (n <= 4 ? 2 : 3), 1]); });
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
 function inc(obj, k){ obj[k] = (+obj[k] || 0) + 1; }
 function today(d){ d = d || new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
@@ -474,7 +515,8 @@ function showSentence(intro){
   var s = S[st.si];
   $("sPic").textContent = s[1];
   $("sWords").innerHTML = s[0].map(function(w,k){ return '<button data-k="'+k+'">'+w+'</button>'; }).join("");
-  $("sSeen").textContent = st.sent[st.si] ? "⭐" : "";
+  $("sSeen").textContent = (st.sent[st.si] ? "⭐" : "") + (s[3] ? "✨" : "");
+  if (!aiBusy) $("sAI").className = "round" + (gKeyGet() ? "" : " hidden");
   if (intro) say(SAY.sentence);
 }
 function sHi(k){ var bs = $("sWords").children; for (var i=0;i<bs.length;i++) bs[i].className = (i===k ? "hi" : ""); }
@@ -686,6 +728,7 @@ function plan(peek){
       var sx = firstUnread(1);
       if (l1 >= 10 && good){ var s2 = firstUnread(2); if (s2 >= 0) sx = s2; }
       if (l2 >= 8 && good){ var s3 = firstUnread(3); if (s3 >= 0) sx = s3; }
+      if (sx < 0 && gKeyGet() && navigator.onLine) return (peek || (st.cn = n + t + 1, save()), {go:"sentence-ai", lv: l2 >= 8 ? 3 : (l1 >= 10 ? 2 : 1), why:"Read a brand-new sentence written by Gemini"});
       if (sx < 0) sx = Math.floor(Math.random()*S.length);
       r = {go:"sentence", i:sx, why:"Read the sentence " + S[sx][0].join(" ")};
     }
@@ -697,6 +740,7 @@ function goCoach(){
   var p = plan(false); coachMode = true;
   if (p.go === "harakat"){ st.hl = p.i; save(); show("harakat"); }
   else if (p.go === "build"){ st.bw = p.i; save(); show("build"); }
+  else if (p.go === "sentence-ai"){ show("sentence"); newAISentence(p.lv); }
   else if (p.go === "sentence"){ st.si = p.i; save(); show("sentence"); say(S[st.si][0].join(" ")); }
   else if (p.go === "write"){ st.ww = p.i; save(); wMode = "word"; show("write"); }
   else { quizFocus = weakWords()[0]; if (quizFocus === undefined) quizFocus = null; quizRun = 0; show("quiz"); }
@@ -780,10 +824,12 @@ var PROMPT = "You are a patient adult-literacy teacher advising a family member 
   "1) one line on how she is doing, 2) three to five concrete things to practise this week, naming app sections and specific words, " +
   "3) one short off-screen activity for the helper to do with her, 4) one very short encouraging sentence in simple Arabic with full vowel marks that the helper can read to her.\n\nProgress data:\n";
 function gOut(t){ var o = $("gOut"); o.style.display = "block"; o.textContent = t; }
-function gPost(model, key, text){
+function gKeyGet(){ try { return localStorage.getItem(GKEY) || ""; } catch(e){ return ""; } }
+function gPost(model, key, prompt, json){
+  var body = {contents:[{parts:[{text: prompt}]}]};
+  if (json) body.generationConfig = {responseMimeType: "application/json"};
   return fetch(GAPI + "models/" + model + ":generateContent", {
-    method: "POST", headers: {"Content-Type":"application/json", "x-goog-api-key": key},
-    body: JSON.stringify({contents:[{parts:[{text: PROMPT + text}]}]})
+    method: "POST", headers: {"Content-Type":"application/json", "x-goog-api-key": key}, body: JSON.stringify(body)
   }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, status:r.status, j:j}; }); });
 }
 function pickModel(key){
@@ -796,15 +842,15 @@ function pickModel(key){
     return ms[0];
   });
 }
-function askGemini(text){
-  var key = ($("gKey").value || "").trim();
-  if (!key){ gOut("Paste your Gemini API key first."); return; }
-  try { localStorage.setItem(GKEY, key); } catch(e){}
-  if (!navigator.onLine){ gOut("The iPad is offline. Connect to Wi-Fi and try again."); return; }
-  gOut("Asking Gemini…");
-  var model = "gemini-flash-latest";
-  gPost(model, key, text).then(function(res){
-    if (res.status === 404) return pickModel(key).then(function(m){ if (!m) throw new Error("No free Gemini flash model found for this key."); model = m; return gPost(m, key, text); });
+var gModel = null;
+function gCall(prompt, json){
+  // resolves with the answer text; rejects with a readable message
+  var key = gKeyGet();
+  if (!key) return Promise.reject(new Error("Paste your Gemini API key first."));
+  if (!navigator.onLine) return Promise.reject(new Error("The iPad is offline. Connect to Wi-Fi and try again."));
+  var model = gModel || "gemini-flash-latest";
+  return gPost(model, key, prompt, json).then(function(res){
+    if (res.status === 404) return pickModel(key).then(function(m){ if (!m) throw new Error("No free Gemini flash model found for this key."); model = m; return gPost(m, key, prompt, json); });
     return res;
   }).then(function(res){
     if (!res.ok){
@@ -813,11 +859,59 @@ function askGemini(text){
       if (res.status === 400 || res.status === 403) msg = "Gemini refused the key. Check it in AI Studio. (" + msg + ")";
       throw new Error(msg);
     }
+    gModel = model;
     var c = res.j.candidates && res.j.candidates[0], parts = c && c.content && c.content.parts || [];
-    var out = parts.map(function(x){ return x.text || ""; }).join("").replace(/\*\*/g, "").trim();
-    gOut(out || "Gemini sent an empty answer. Try again.");
+    return parts.map(function(x){ return x.text || ""; }).join("").trim();
+  });
+}
+function askGemini(text){
+  var key = ($("gKey").value || "").trim();
+  try { if (key) localStorage.setItem(GKEY, key); } catch(e){}
+  gOut("Asking Gemini…");
+  gCall(PROMPT + text, false).then(function(out){
+    gOut(out.replace(/\*\*/g, "") || "Gemini sent an empty answer. Try again.");
   }).catch(function(e){ gOut(String(e && e.message || e)); });
 }
+
+/* ---------- New sentences from Gemini (saved, so they work offline later) ---------- */
+var AR = /^[\u0621-\u0652\u0670\u0640]+$/;
+function aiPrompt(level){
+  var words = Object.keys(st.built).map(function(i){ return word(+i); }).join("، ");
+  var recent = S.slice(-25).map(function(x){ return x[0].join(" "); }).join(" | ");
+  var len = level === 1 ? "exactly 2 words" : (level === 2 ? "3 or 4 words" : "5 or 6 words");
+  return "Write ONE new, simple Modern Standard Arabic sentence for an elderly woman learning to read. " +
+    "It must have " + len + ", use common everyday words (home, family, food, prayer, market, weather, health), " +
+    "be kind and respectful, and have FULL and correct vowel marks (harakat) on every word, as in a children's reader. " +
+    "Prefer words she has practised: " + words + ". Do not repeat any of these: " + recent + ". " +
+    'Reply only with JSON like {"words":["هَذا","بَيْت"],"emoji":"🏠","english":"This is a house"} using one or two very common emoji that picture the sentence.';
+}
+function cleanAI(txt){
+  var j; try { j = JSON.parse(txt.replace(/^```(json)?|```$/g, "").trim()); } catch(e){ return null; }
+  if (!j || !j.words || !j.words.length || j.words.length > 7) return null;
+  var ws = j.words.map(function(w){ return String(w).replace(/[\s،.؟!?,]/g, ""); }).filter(function(w){ return w; });
+  for (var i=0;i<ws.length;i++) if (!AR.test(ws[i])) return null;
+  var line = ws.join(" ");
+  for (var k=0;k<S.length;k++) if (S[k][0].join(" ") === line) return null;
+  var em = String(j.emoji || "").slice(0, 8) || "💬";
+  return [ws, em];
+}
+var aiBusy = false;
+function newAISentence(level){
+  if (aiBusy) return;
+  aiBusy = true; $("sAI").className = "round pulse";
+  gCall(aiPrompt(level), true).then(function(txt){
+    var x = cleanAI(txt);
+    if (!x) throw new Error("bad");
+    st.extra = st.extra || []; st.extra.push(x); if (st.extra.length > 300) st.extra.shift();
+    save();
+    var n = x[0].length; S.push([x[0], x[1], n <= 2 ? 1 : (n <= 4 ? 2 : 3), 1]);
+    st.si = S.length - 1; save(); showSentence(false); say(S[st.si][0].join(" "));
+  }).catch(function(){
+    // no key, offline or a bad answer: just move to the next written sentence
+    st.si = (st.si + 1) % S.length; save(); showSentence(false); say(S[st.si][0].join(" "));
+  }).then(function(){ aiBusy = false; $("sAI").className = "round" + (gKeyGet() ? "" : " hidden"); });
+}
+tap($("sAI"), function(){ var lv = S[st.si] ? S[st.si][2] : 1; newAISentence(lv); });
 })();
 </script>
 <script>

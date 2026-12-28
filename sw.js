@@ -1,5 +1,5 @@
 // Bump VERSION when any file changes so the iPad picks up the new copy.
-var VERSION = "arabic-v3";
+var VERSION = "arabic-v4";
 var FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
