@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f7a6c">
-<meta name="claude:search" content="Includes a coach button that picks her next lesson from her progress and a progress report for the helper. A large-print, audio-first Arabic reading app for an adult beginner on an iPad. The learner hears letters with vowel marks, builds words one syllable at a time while the letters visibly join, reads short sentences word by word, traces joined words with a finger and picks spoken words from written ones. Warm colours, huge buttons, pictures instead of written instructions.">
+<meta name="claude:search" content="Includes a coach button that picks her next lesson from her progress and a progress report for the helper. A large-print, audio-first Arabic reading app for an adult beginner on an iPad. The learner hears letters with vowel marks, builds words one syllable at a time while the letters visibly join, reads short sentences word by word, traces joined words with a finger and picks spoken words from written ones. It also has typing on the Arabic keyboard, a missing-letter game, per-skill scores with mistake types, and a progress backup. Every screen shows a short written instruction that is also read aloud. Warm colours, huge buttons.">
 <style>
 :root{--bg:#fff8ec;--ink:#2b2118;--main:#0f7a6c;--main2:#e6f4f1;--acc:#f2a516;--soft:#f3e7d3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -31,11 +31,12 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none
 #go{margin-top:20px;width:220px;height:220px;border-radius:50%;background:#fff;color:var(--main);font-size:110px;line-height:220px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
 #start p{font-size:44px;margin:24px 0 0}
 /* home */
-.menu{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-gap:18px;padding-top:8px}
+.menu{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-gap:18px;padding-top:8px}
 .tile{border-radius:32px;box-shadow:0 6px 0 var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px;font-weight:bold;text-align:center;line-height:1.3}
-.tile .pic{font-size:90px;line-height:1.2}
-.t1{background:#e6f4f1;color:#0f7a6c}.t2{background:#fdeedd;color:#b5651d}.t3{background:#eaf0fb;color:#2e5aa8}.t4{background:#f8e8ef;color:#a83a6a}.t5{background:#fff3cf;color:#8a6200}.t6{background:#eeeeee;color:#555}
-@media (orientation:portrait){.menu{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}}
+.tile .pic{font-size:76px;line-height:1.2;min-height:0!important}
+.tile .mpic{font-size:54px;font-weight:bold;line-height:1.6}
+.t7{background:#e9f6dc;color:#4a7a12}.t8{background:#efe7fb;color:#6a3fb0}.t1{background:#e6f4f1;color:#0f7a6c}.t2{background:#fdeedd;color:#b5651d}.t3{background:#eaf0fb;color:#2e5aa8}.t4{background:#f8e8ef;color:#a83a6a}.t5{background:#fff3cf;color:#8a6200}.t6{background:#eeeeee;color:#555}
+@media (orientation:portrait){.menu{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr))}.tile{font-size:28px;line-height:1.25}.tile .pic{font-size:52px}.tile .mpic{font-size:40px}}
 .coach{flex:none;height:110px;margin:4px 0 14px;border-radius:32px;background:var(--acc);color:#fff;font-size:48px;font-weight:bold;box-shadow:0 6px 0 #c98400}
 .coach span{font-size:64px;vertical-align:middle;margin-left:16px}
 .coach.pulse{animation:glow 1.6s ease-in-out infinite}
@@ -80,7 +81,7 @@ textarea.copy{width:100%;height:160px;font-size:14px;margin-top:8px;-webkit-user
 .strip{flex:none;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 12px}
 .strip button{flex:none;width:76px;height:76px;margin-left:10px;border-radius:20px;background:#fff;box-shadow:0 3px 0 var(--soft);font-size:46px;line-height:76px}
 .strip button.cur{background:var(--main);color:#fff}
-.syl{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-gap:18px;min-height:0}
+.syl{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-gap:18px;min-height:0}
 .syl button{border-radius:32px;background:#fff;box-shadow:0 6px 0 var(--soft);font-size:130px;line-height:1.4;color:var(--ink)}
 .syl button.long{color:var(--main)}
 .syl button.hi{background:var(--acc);color:#fff}
@@ -121,6 +122,39 @@ textarea.copy{width:100%;height:160px;font-size:14px;margin-top:8px;-webkit-user
 body.coach .coachonly{display:inline-block}
 @media (orientation:portrait){.choices{grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr}}
 @media (max-width:700px){.huge{font-size:140px}.grow{font-size:90px;min-height:135px}.chips button{min-width:64px;height:76px;line-height:76px;font-size:44px}.sent button{font-size:50px}.syl button{font-size:80px}.choice{font-size:56px}.tile .pic{font-size:56px}.tile{font-size:24px}.nav{width:70px;height:70px;line-height:70px;font-size:36px}.card{margin:0 8px}.pic{font-size:80px;min-height:96px}.example .em{font-size:60px}.example .w{font-size:44px}.forms{font-size:38px}}
+/* written instruction (also spoken; tap = slow replay) */
+.ins{flex:none;display:block;width:100%;font-size:30px;line-height:1.45;font-weight:bold;color:var(--main);text-align:center;padding:2px 10px 8px}
+.ins:before{content:"🐢 ";font-size:24px;opacity:.6}
+/* type it */
+.trow{flex:none;display:flex;align-items:center;justify-content:center;padding:4px 0 10px}
+.trow .round{margin:0 14px}
+#tIn{width:56%;max-width:560px;height:110px;border:4px solid var(--main);border-radius:28px;background:#fff;font-family:inherit;font-size:70px;text-align:center;direction:rtl;color:var(--ink);-webkit-user-select:text;user-select:text;outline:none;padding:0 12px}
+#tIn.no{animation:shake .4s;border-color:#e0806a}
+#tIn.ok{border-color:#2fa37a;background:#d6f2e6}
+.tfb{flex:none;text-align:center;font-size:64px;line-height:1.5;min-height:96px;direction:rtl}
+.tfb mark{background:#fde3a7;border-radius:10px;color:inherit;padding:0 4px}
+.tfb.tip{font-size:30px;color:#8a6200}
+.tchips{flex:none;display:flex;justify-content:center;direction:rtl;min-height:10px}
+.tchips span{font-size:60px;line-height:90px;min-width:90px;margin:0 6px;border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--soft);padding:0 12px;text-align:center}
+.tchips span.hi{background:var(--acc);color:#fff}
+.tpic{font-size:70px;text-align:center;flex:none;min-height:84px}
+.tnav{flex:1;display:flex;align-items:flex-end;justify-content:space-between;min-height:0}
+/* missing letter */
+.mword{font-size:150px;line-height:1.5;color:var(--main);direction:rtl;white-space:nowrap}
+.mslot{display:inline-block;width:110px;height:120px;border:5px dashed #d8c8ad;border-radius:24px;vertical-align:middle;margin:0 4px}
+.mtiles{display:flex;justify-content:center;direction:rtl;margin-top:10px}
+.mtiles button{width:140px;height:140px;margin:0 14px;border-radius:32px;background:var(--bg);box-shadow:0 6px 0 var(--soft);font-size:90px;line-height:140px}
+.mtiles button.ok{background:#d6f2e6;color:var(--main)}
+.mtiles button.no{animation:shake .4s;background:#f9e1db}
+/* helper skills */
+.sk{display:flex;align-items:center;margin:8px 0;font-size:16px}
+.sk>span:first-child{width:170px;flex:none}
+.sk .b{flex:1;height:18px;background:#efe6d6;border-radius:10px;overflow:hidden;margin:0 10px}
+.sk .b i{display:block;height:100%;background:var(--main)}
+.sk .b i.low{background:var(--acc)}
+.sk>span:last-child{width:120px;flex:none;color:#6b5d4f;font-size:14px}
+@media (max-height:820px){.tile{font-size:28px;line-height:1.25}.tile .pic{font-size:58px}.tile .mpic{font-size:44px}.grow{font-size:110px;min-height:165px}.pic{font-size:72px;min-height:88px}.huge{font-size:170px}.syl button{font-size:96px;line-height:1.3}.chips button{height:80px;line-height:80px;font-size:52px;margin:4px}.add{width:96px;height:96px;line-height:96px;font-size:50px}.mword{font-size:120px}.mtiles button{width:120px;height:120px;line-height:120px;font-size:76px}.sent button{font-size:72px}}
+@media (max-width:700px){.ins{font-size:22px}#tIn{font-size:44px;height:80px;width:60%}.tfb{font-size:40px}.mword{font-size:80px}.mtiles button{width:90px;height:90px;line-height:90px;font-size:56px}.tchips span{font-size:40px;line-height:64px;min-width:60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -147,6 +181,8 @@ body.coach .coachonly{display:inline-block}
     <button class="tile t3" data-go="sentence"><span class="pic">💬</span>الجُمَل</button>
     <button class="tile t4" data-go="wwords"><span class="pic">✍️</span>اكْتُبي كَلِمَة</button>
     <button class="tile t5" data-go="quiz"><span class="pic">👂</span>اسْمَعي واخْتاري</button>
+    <button class="tile t8" data-go="miss"><span class="pic mpic">كـ▢ـب</span>الحَرْفُ النّاقِص</button>
+    <button class="tile t7" data-go="type"><span class="pic">⌨️</span>اكْتُبي بِالمَفاتيح</button>
     <button class="tile t6" data-go="letters"><span class="pic" style="font-weight:bold">ا ب ت</span>الحُروف</button>
   </div>
 </section>
@@ -158,6 +194,7 @@ body.coach .coachonly{display:inline-block}
     <div class="title" id="hTitle"></div>
     <button class="round" data-say="harakat" aria-label="اسمعي">🔊</button>
   </div>
+  <button class="ins" data-ins="harakat"></button>
   <div class="strip" id="hStrip"></div>
   <div class="syl" id="hSyl"></div>
   <div class="play"><button class="round add" id="hPlay" aria-label="اسمعي الكل">▶</button><button class="nav coachonly" id="hNextC" aria-label="التالي" style="margin-right:24px">⬅️</button></div>
@@ -170,6 +207,7 @@ body.coach .coachonly{display:inline-block}
     <div class="title">رَكِّبي الكَلِمَة</div>
     <button class="round" id="bSay" aria-label="اسمعي">🔊</button>
   </div>
+  <button class="ins" data-ins="build"></button>
   <div class="view">
     <button class="nav" id="bPrev" aria-label="السابق">➡️</button>
     <div class="card">
@@ -192,6 +230,7 @@ body.coach .coachonly{display:inline-block}
     <div class="title">الجُمَل</div>
     <button class="round" data-say="sentence" aria-label="اسمعي">🔊</button>
   </div>
+  <button class="ins" data-ins="sentence"></button>
   <div class="view">
     <button class="nav" id="sPrev" aria-label="السابق">➡️</button>
     <div class="card">
@@ -215,6 +254,7 @@ body.coach .coachonly{display:inline-block}
     <div class="title">الحُروف</div>
     <button class="round" data-say="letters" aria-label="اسمعي">🔊</button>
   </div>
+  <button class="ins" data-ins="letters"></button>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -243,6 +283,7 @@ body.coach .coachonly{display:inline-block}
     <div class="title" id="wName"></div>
     <button class="round" id="wSay" aria-label="اسمعي">🔊</button>
   </div>
+  <button class="ins" data-ins="write"></button>
   <div class="wwrap" id="wwrap">
     <canvas id="guide"></canvas>
     <canvas id="ink"></canvas>
@@ -263,10 +304,48 @@ body.coach .coachonly{display:inline-block}
     <div class="title">اسْمَعي واخْتاري</div>
     <div class="sp"></div>
   </div>
+  <button class="ins" data-ins="quiz"></button>
   <div class="ask"><button class="round" id="qSay" aria-label="اسمعي">👂</button></div>
   <div class="choices" id="choices"></div>
   <div class="score" id="score"></div>
   <div class="play"><button class="nav coachonly" id="qNextC" aria-label="التالي">⬅️</button></div>
+</section>
+
+<!-- Type it: hear a word, type it with the Arabic keyboard -->
+<section class="screen" id="type">
+  <div class="bar">
+    <button class="round" data-go="home" aria-label="الرئيسية">🏠</button>
+    <div class="title">اكْتُبي بِالمَفاتيح</div>
+    <div class="sp"></div>
+  </div>
+  <button class="ins" data-ins="type"></button>
+  <div class="trow">
+    <button class="round" id="tSay" aria-label="اسمعي" style="background:var(--acc);box-shadow:0 5px 0 #c98400">👂</button>
+    <input id="tIn" type="text" lang="ar" dir="rtl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <button class="round add" id="tOk" aria-label="تحقّقي" style="width:80px;height:80px;line-height:80px;font-size:44px">✔</button>
+  </div>
+  <div class="tfb" id="tFb"></div>
+  <div class="tchips" id="tChips"></div>
+  <div class="tnav"><button class="nav" id="tPrev" aria-label="السابق">➡️</button><div class="tpic" id="tPic"></div><button class="nav" id="tNext" aria-label="التالي">⬅️</button></div>
+</section>
+
+<!-- Missing letter -->
+<section class="screen" id="miss">
+  <div class="bar">
+    <button class="round" data-go="home" aria-label="الرئيسية">🏠</button>
+    <div class="title">الحَرْفُ النّاقِص</div>
+    <button class="round" id="mSay" aria-label="اسمعي">🔊</button>
+  </div>
+  <button class="ins" data-ins="miss"></button>
+  <div class="view">
+    <button class="nav" id="mPrev" aria-label="السابق">➡️</button>
+    <div class="card">
+      <div class="pic" id="mPic"></div>
+      <div class="mword" id="mWord"></div>
+      <div class="mtiles" id="mTiles"></div>
+    </div>
+    <button class="nav" id="mNext" aria-label="التالي">⬅️</button>
+  </div>
 </section>
 
 <!-- Progress report for the helper -->
@@ -378,7 +457,13 @@ var SAY = {
  write:"اكْتُبي بِإِصْبَعِكِ فَوْقَ الخَطّ.",
  good:["أَحْسَنْتِ!","مُمْتاز!","رائِع!","بارَكَ اللهُ فيكِ!"],
  again:"حاوِلي مَرَّةً أُخْرى.",
- which:"أَيْنَ كَلِمَة"
+ which:"أَيْنَ كَلِمَة",
+ quiz:"اسْمَعي الكَلِمَةَ، ثُمَّ اضْغَطي عَلَيْها.",
+ type:"اسْمَعي الكَلِمَةَ وَاكْتُبيها.",
+ miss:"ما الحَرْفُ النّاقِص؟ اضْغَطي عَلَيْه.",
+ globe:"اضْغَطي عَلى زِرِّ الكُرَة 🌐 لِتَكْتُبي بِالعَرَبِيَّة.",
+ look:"انْظُري إِلى النِّقاط.",
+ build2:"اسْمَعي الكَلِمَةَ قِطْعَةً قِطْعَة، ثُمَّ اكْتُبيها."
 };
 
 function bare(s){ return s.replace(/[\u064B-\u0652\u0670]/g,""); }
@@ -387,7 +472,7 @@ function word(i){ return B[i][0].join(""); }
 /* ---------- Storage (safe) ---------- */
 var KEY = "arabicApp.v1", st = {};
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ st = {}; }
-var DEF = {stars:{}, letter:0, hl:1, bw:0, si:0, ww:0, wstars:{}, built:{}, sent:{}, quiz:{}, recent:[], hk:{}, days:{}, last:0, cn:0};
+var DEF = {stars:{}, letter:0, hl:1, bw:0, si:0, ww:0, wstars:{}, built:{}, sent:{}, quiz:{}, recent:[], hk:{}, days:{}, last:0, cn:0, att:[], ti:0, mi:0, adv:null};
 for (var dk in DEF) if (st[dk] === undefined) st[dk] = DEF[dk];
 (st.extra || []).forEach(function(x){ var n = x[0].length; S.push([x[0], x[1], n <= 2 ? 1 : (n <= 4 ? 2 : 3), 1]); });
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
@@ -444,7 +529,11 @@ function show(id){
   for (var i=0;i<all.length;i++) all[i].className = "screen" + (all[i].id===id ? " on" : "");
   cur = id;
   document.body.className = coachMode ? "coach" : "";
+  var ins = document.querySelector(".screen.on .ins"); if (ins) ins.textContent = SAY[ins.getAttribute("data-ins")] || "";
+  if (id !== "type") try { $("tIn").blur(); } catch(e){}
   if (id==="home") say(SAY.welcome);
+  if (id==="type") showType(true);
+  if (id==="miss") showMiss(true);
   if (id==="letters"){ drawGrid(); say(SAY.letters); }
   if (id==="harakat") showHarakat(true);
   if (id==="build") showBuild();
@@ -457,6 +546,8 @@ function tap(el, fn){ el.addEventListener("click", fn); }
 function closest(el, sel){ while (el && el !== document){ if (el.matches ? el.matches(sel) : el.webkitMatchesSelector(sel)) return el; el = el.parentNode; } return null; }
 var gos = document.querySelectorAll("[data-go]");
 for (var g=0; g<gos.length; g++) (function(b){ tap(b, function(){ coachMode = false; if (b.getAttribute("data-go")==="write") wMode="letter"; show(b.getAttribute("data-go")); }); })(gos[g]);
+var inss = document.querySelectorAll(".ins");
+for (var ii=0; ii<inss.length; ii++) (function(b){ tap(b, function(){ say(b.textContent, null, 0.5); }); })(inss[ii]);
 var says = document.querySelectorAll("[data-say]");
 for (var h=0; h<says.length; h++) (function(b){ tap(b, function(){ say(SAY[b.getAttribute("data-say")]); }); })(says[h]);
 tap($("go"), function(){ say(" "); show("home"); });
@@ -567,7 +658,7 @@ var FONT = '"Geeza Pro","Damascus","Noto Naskh Arabic","Arial",sans-serif';
 function wText(){ return wMode === "word" ? bare(word(st.ww)) : L[st.letter][0]; }
 function wSpeak(){ return wMode === "word" ? word(st.ww) : L[st.letter][1]; }
 function startWrite(){
-  $("wNext").className = "nav";
+  $("wNext").className = "nav"; wFail = false;
   $("wName").textContent = wMode === "word" ? word(st.ww) : L[st.letter][0] + "  " + L[st.letter][1];
   sizeCanvases();
   say(wSpeak() + ". " + SAY.write);
@@ -613,6 +704,7 @@ function buildGuide(){
   target = [];
   for (var y=0;y<m.height;y+=6) for (var x=0;x<m.width;x+=6){ if (md[(y*m.width+x)*4+3]>120) target.push(x,y); }
 }
+var wFail = false;
 function clearInk(){ iX.clearRect(0,0,cw,chh); drawn = false; solved = false; $("wStars").className = "stars"; }
 function penWidth(){ return Math.max(20, Math.min(cw,chh)*(wMode==="word"?0.04:0.05)); }
 function pt(e){ var r = iC.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }
@@ -642,10 +734,12 @@ function check(){
   }
   var offRatio = inkN ? off/inkN : 0;
   if (cover >= 0.7 && offRatio < 0.35) win();
-  else if (offRatio >= 0.5 && inkN > 40){ say(SAY.again); setTimeout(clearInk, 900); }
+  else if (offRatio >= 0.5 && inkN > 40){ wFail = true; say(SAY.again); setTimeout(clearInk, 900); }
 }
 function win(){
   solved = true;
+  logAtt(wMode === "word" ? "join" : "forms", wText(), wFail ? 0 : 1, wFail ? "shape" : "");
+  wFail = false;
   if (wMode === "word") inc(st.wstars, st.ww); else st.stars[st.letter] = (st.stars[st.letter]||0) + 1;
   save();
   $("wStars").className = "stars on";
@@ -690,16 +784,162 @@ tap($("choices"), function(e){
   if (i === q.ans){
     q.locked = true; b.className = "choice ok"; streak++;
     record(q.ans, !q.missed);
+    if (!q.logged) logAtt("wread", word(q.ans), 1, "");
     b.textContent = word(i) + " " + B[i][1];
     $("score").textContent = new Array(Math.min(streak,10)+1).join("⭐");
     say(pick(SAY.good) + " " + word(i), function(){ quizRun++; if (coachMode && quizRun >= 5){ quizRun = 0; nextGlow(); return; } setTimeout(newQuestion, 700); });
   } else {
     b.className = "choice no"; streak = 0; $("score").textContent = ""; q.missed = true;
+    if (!q.logged){ q.logged = true; logAtt("wread", word(q.ans), 0, classify(bare(word(i)), bare(word(q.ans)))); }
     say(word(i) + ". " + SAY.again);
     setTimeout(function(){ b.className = "choice"; }, 450);
   }
 });
 
+
+/* ---------- Skills, attempts and mistake types ---------- */
+var SKILLS = [["forms","Letter forms"],["vowels","Vowel sounds"],["join","Joining (tracing words)"],["wread","Word reading"],
+  ["wmean","Word meaning"],["sread","Sentence reading"],["smean","Sentence meaning"],["spell","Spelling and typing"]];
+var MTYPES = {look:"Look-alike letter (dots)", miss:"Missing or extra letter", hamza:"Hamza / alif / ة spelling", slip:"Typing slip (not counted)",
+  letter:"Wrong letter", shape:"Traced off the line", meaning:"Meaning", other:"Other"};
+// attempt = [time (s), skill, item, first try right 1/0, mistake type]
+function logAtt(skill, item, ok, type){
+  st.att.push([Math.round(Date.now()/1000), skill, String(item).slice(0, 30), ok ? 1 : 0, type || ""]);
+  if (st.att.length > 500) st.att.splice(0, st.att.length - 500);
+  save();
+}
+function skillScore(k){
+  var a = st.att.filter(function(x){ return x[1] === k && x[4] !== "slip"; }).slice(-10), s = 0;
+  if (!a.length) return null;
+  for (var i=0;i<a.length;i++) s += a[i][3];
+  return {p: s/a.length, n: a.length};
+}
+// letters that share a body and differ only in dots
+var GROUPS = ["بتثني", "جحخ", "دذ", "رز", "سش", "صض", "طظ", "عغ", "فق", "هة"];
+function sameBody(a, b){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].indexOf(a) >= 0 && GROUPS[i].indexOf(b) >= 0) return true; return false; }
+function bodyMates(c){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].indexOf(c) >= 0) return GROUPS[i].replace(c, "").split(""); return []; }
+// iPad Arabic keyboard rows, for neighbouring-key slips
+var KROWS = ["ضصثقفغعهخحج", "شسيبلاتنمكط", "ئءؤرلاىةوزظ"];
+function nearKey(a, b){
+  for (var r=0;r<KROWS.length;r++){ var i = KROWS[r].indexOf(a), j = KROWS[r].indexOf(b); if (i >= 0 && j >= 0 && Math.abs(i-j) === 1) return true; }
+  return false;
+}
+function norm(t){ return String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/^\s+|\s+$/g, ""); }
+function loose(t){ return t.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, ""); }
+// her answer a vs target t (both normalised): one mistake type and where it is
+function classify(a, t){
+  if (a === t) return "";
+  if (a.replace(/\s+/g, "") === t) return "slip";
+  if (loose(a) === loose(t)) return "hamza";
+  if (a.length === t.length){
+    var d = [], i;
+    for (i=0;i<a.length;i++) if (a[i] !== t[i]) d.push(i);
+    if (d.length === 1){ var x = a[d[0]], y = t[d[0]]; if (sameBody(x, y)) return "look"; if (nearKey(x, y)) return "slip"; return "letter"; }
+    if (d.length === 2 && d[1] === d[0]+1 && a[d[0]] === t[d[1]] && a[d[1]] === t[d[0]]) return "slip";
+    return "other";
+  }
+  if (Math.abs(a.length - t.length) === 1){
+    var lo = a.length < t.length ? a : t, hi = a.length < t.length ? t : a;
+    for (var k=0;k<hi.length;k++) if (hi.slice(0,k) + hi.slice(k+1) === lo) return (hi[k] === hi[k-1] || hi[k] === hi[k+1]) && hi === a ? "slip" : "miss";
+  }
+  return "other";
+}
+function firstDiff(a, t){ for (var i=0;i<a.length;i++) if (a[i] !== t[i]) return i; return a.length < t.length ? a.length : -1; }
+
+/* ---------- Type it (Arabic keyboard) ---------- */
+var tTries = 0, tDone = false, tLogged = false;
+function typePool(){ var b = Object.keys(st.built).map(Number); return b.length >= 5 ? b : B.map(function(x,i){ return i; }).slice(0, 10); }
+function tWord(){ return norm(word(st.ti)); }
+function showType(intro){
+  tTries = 0; tDone = false; tLogged = false;
+  var inp = $("tIn"); inp.value = ""; inp.className = ""; inp.disabled = false;
+  $("tFb").className = "tfb"; $("tFb").textContent = ""; $("tChips").innerHTML = ""; $("tPic").textContent = "";
+  $("tNext").className = "nav";
+  if (intro) say(SAY.type, function(){ setTimeout(function(){ say(word(st.ti)); }, 300); });
+  else say(word(st.ti));
+}
+function tCheck(){
+  if (tDone) return;
+  var inp = $("tIn"), a = norm(inp.value), t = tWord();
+  if (!a) { say(word(st.ti)); return; }
+  if (/[A-Za-z]/.test(a)){ $("tFb").className = "tfb tip"; $("tFb").textContent = "🌐"; say(SAY.globe); return; }
+  var type = classify(a, t);
+  if (!type){
+    tDone = true; inp.className = "ok"; inp.blur();
+    if (!tLogged) logAtt("spell", t, 1, "");
+    $("tFb").className = "tfb"; $("tFb").textContent = "⭐"; $("tPic").textContent = B[st.ti][1];
+    $("tChips").innerHTML = "";
+    say(pick(SAY.good) + " " + word(st.ti));
+    $("tNext").className = "nav pulse"; if (coachMode) nextGlow();
+    return;
+  }
+  inp.className = "no"; setTimeout(function(){ if (!tDone) inp.className = ""; }, 450);
+  if (type === "slip"){ $("tFb").className = "tfb"; $("tFb").textContent = ""; say(SAY.again); return; }
+  if (!tLogged){ tLogged = true; logAtt("spell", t, 0, type); }
+  tTries++;
+  if (tTries === 1){
+    // first miss: mark where it went wrong, play the word again, do not show the answer
+    var k = firstDiff(a, t), h = esc(a.slice(0, k)) + "<mark>" + (esc(a.slice(k, k+1)) || "&nbsp;&nbsp;") + "</mark>" + esc(a.slice(k+1));
+    $("tFb").className = "tfb"; $("tFb").innerHTML = h;
+    say((type === "look" ? SAY.look + " " : "") + SAY.again + " " + word(st.ti));
+  } else {
+    // second miss: build the word piece by piece, then she types it again
+    var parts = B[st.ti][0];
+    $("tFb").textContent = ""; inp.value = "";
+    $("tChips").innerHTML = parts.map(function(p){ return "<span>" + esc(p) + "</span>"; }).join("");
+    var cs = $("tChips").children;
+    say(SAY.build2, function(){ sayList(parts, function(i){ for (var j=0;j<cs.length;j++) cs[j].className = j === i ? "hi" : ""; }, function(){
+      for (var j=0;j<cs.length;j++) cs[j].className = ""; setTimeout(function(){ say(word(st.ti)); }, 300); }); });
+  }
+}
+tap($("tOk"), tCheck);
+$("tIn").addEventListener("keydown", function(e){ if (e.keyCode === 13){ e.preventDefault(); tCheck(); } });
+$("tIn").addEventListener("input", function(){ if (/[A-Za-z]/.test(this.value)){ $("tFb").className = "tfb tip"; $("tFb").textContent = "🌐"; } else if ($("tFb").className === "tfb tip") { $("tFb").className = "tfb"; $("tFb").textContent = ""; } });
+tap($("tSay"), function(){ say(word(st.ti)); });
+function tMove(dir){ var p = typePool(), i = p.indexOf(st.ti); st.ti = p[((i < 0 ? 0 : i + dir) + p.length) % p.length]; save(); showType(false); }
+tap($("tNext"), function(){ if (coachMode) return goCoach(); tMove(1); });
+tap($("tPrev"), function(){ tMove(-1); });
+
+/* ---------- Missing letter ---------- */
+var NOJOIN = "اأإآدذرزوؤةءى";
+var mq = null;
+function showMiss(intro){
+  var t = norm(word(st.mi)), pos = [];
+  for (var i=0;i<t.length;i++) if ("اوي".indexOf(t[i]) < 0 || t.length < 3) pos.push(i);
+  var k = pos[Math.floor(Math.random()*pos.length)], c = t[k];
+  var mates = bodyMates(c), opts = [c];
+  if (mates.length) opts.push(pick(mates));
+  while (opts.length < 3){ var r = L[Math.floor(Math.random()*L.length)][0]; if (opts.indexOf(r) < 0 && !sameBody(r, c)) opts.push(r); }
+  opts.sort(function(){ return Math.random()-0.5; });
+  mq = {t:t, k:k, c:c, missed:false, done:false};
+  var before = t.slice(0, k), after = t.slice(k+1);
+  if (before && NOJOIN.indexOf(before.slice(-1)) < 0) before += "\u0640";
+  if (after && NOJOIN.indexOf(c) < 0) after = "\u0640" + after;
+  $("mWord").innerHTML = esc(before) + '<span class="mslot"></span>' + esc(after);
+  $("mPic").textContent = B[st.mi][1];
+  $("mTiles").innerHTML = opts.map(function(o){ return '<button data-c="' + esc(o) + '">' + esc(o) + '</button>'; }).join("");
+  $("mNext").className = "nav";
+  if (intro) say(SAY.miss, function(){ setTimeout(function(){ say(word(st.mi)); }, 300); }); else say(word(st.mi));
+}
+tap($("mTiles"), function(e){
+  var b = closest(e.target, "button"); if (!b || !mq || mq.done) return;
+  var c = b.getAttribute("data-c");
+  if (c === mq.c){
+    mq.done = true; b.className = "ok";
+    if (!mq.missed) logAtt("spell", mq.t, 1, "");
+    $("mWord").textContent = mq.t;
+    say(pick(SAY.good) + " " + word(st.mi));
+    $("mNext").className = "nav pulse"; if (coachMode) nextGlow();
+  } else {
+    if (!mq.missed){ mq.missed = true; logAtt("spell", mq.t, 0, sameBody(c, mq.c) ? "look" : "letter"); }
+    b.className = "no"; setTimeout(function(){ b.className = ""; }, 450);
+    say((sameBody(c, mq.c) ? SAY.look + " " : "") + SAY.again);
+  }
+});
+tap($("mSay"), function(){ say(word(st.mi)); });
+function mMove(dir){ var p = typePool(), i = p.indexOf(st.mi); st.mi = p[((i < 0 ? 0 : i + dir) + p.length) % p.length]; save(); showMiss(false); }
+tap($("mNext"), function(){ if (coachMode) return goCoach(); mMove(1); });
+tap($("mPrev"), function(){ mMove(-1); });
 
 /* ---------- Coach: picks the next step from her progress ---------- */
 var coachMode = false;
@@ -716,10 +956,19 @@ function plan(peek){
   // Rotates between kinds of practice so it never feels repetitive, unlocking harder steps as she progresses.
   var weak = weakWords(), acc = accuracy(), built = count(st.built), good = acc === null || acc >= 0.7;
   var l1 = levelIdx(1).filter(function(i){ return st.sent[i]; }).length, l2 = levelIdx(2).filter(function(i){ return st.sent[i]; }).length;
-  var slots = ["build","harakat","sentence","build","quiz","write"], n = st.cn || 0;
+  var slots = ["build","harakat","sentence","spell","quiz","write","build"], n = st.cn || 0;
+  var sp = skillScore("spell");
+  var spellReady = built >= 6 && good;
   for (var t=0; t<slots.length*2; t++){
     var k = slots[(n + t) % slots.length], r = null;
     if ((n + t) % 4 === 3 && weak.length) r = {go:"build", i:weak[0], why:"Review a word she keeps missing in the quiz: " + word(weak[0])};
+    else if ((n + t) % 5 === 4 && spellReady && sp && sp.n >= 5 && sp.p < 0.6) r = {go:"miss", i:spellWord(), why:"Spelling is her weakest skill (" + Math.round(sp.p*100) + "%): fill the missing letter"};
+    else if (k === "spell" && spellReady){
+      // missing-letter tiles first; typing once she gets most of those right
+      var si2 = spellWord(), typeOk = sp && sp.n >= 5 && sp.p >= 0.7;
+      r = typeOk || (sp && sp.n >= 3 && (n + t) % 2) ? {go:"type", i:si2, why:"Hear the word " + bare(word(si2)) + " and type it on the Arabic keyboard"}
+                                                    : {go:"miss", i:si2, why:"Fill the missing letter in " + bare(word(si2))};
+    }
     else if (k === "build"){ var w = firstNot(st.built, B.length); if (w < 0) w = Math.floor(Math.random()*B.length); r = {go:"build", i:w, why:(st.built[w] ? "Build again: " : "Build the word ") + word(w)}; }
     else if (k === "harakat"){ var h = firstNot(st.hk, L.length, 1); if (h >= 0 && (count(st.hk) < 10 || (n + t) % 12 === 1)) r = {go:"harakat", i:h, why:"Hear the vowel sounds of " + L[h][0] + " (" + L[h][1] + ")"}; }
     else if (k === "quiz"){ if (built >= 4) r = {go:"quiz", why:"Listen and choose: check she can read the words she built"}; }
@@ -736,8 +985,17 @@ function plan(peek){
   }
   return {go:"build", i:0, why:"Build a word"};
 }
+function spellWord(){
+  // a built word she has not spelled right yet, else a random built word
+  var p = typePool(), okd = {};
+  st.att.forEach(function(x){ if (x[1] === "spell" && x[3]) okd[x[2]] = 1; });
+  for (var i=0;i<p.length;i++) if (!okd[norm(word(p[i]))]) return p[i];
+  return p[Math.floor(Math.random()*p.length)];
+}
 function goCoach(){
   var p = plan(false); coachMode = true;
+  if (p.go === "type"){ st.ti = p.i; save(); show("type"); return; }
+  if (p.go === "miss"){ st.mi = p.i; save(); show("miss"); return; }
   if (p.go === "harakat"){ st.hl = p.i; save(); show("harakat"); }
   else if (p.go === "build"){ st.bw = p.i; save(); show("build"); }
   else if (p.go === "sentence-ai"){ show("sentence"); newAISentence(p.lv); }
@@ -747,7 +1005,7 @@ function goCoach(){
 }
 function nextGlow(){
   // after a finished step in coach mode, make the "next" arrow on the screen pulse
-  var ids = {build:"bNext", sentence:"sNext", write:"wNext", harakat:"hNextC", quiz:"qNextC"};
+  var ids = {build:"bNext", sentence:"sNext", write:"wNext", harakat:"hNextC", quiz:"qNextC", type:"tNext", miss:"mNext"};
   var el = $(ids[cur]); if (el) el.className = el.className.replace(" pulse","") + " pulse";
   if (cur === "quiz" || cur === "harakat") setTimeout(function(){ say(pick(SAY.good)); }, 200);
 }
@@ -766,7 +1024,13 @@ function reportData(){
   var lv = [1,2,3].map(function(l){ var o = levelIdx(l); return [o.filter(function(i){ return st.sent[i]; }).length, o.length]; });
   var next = plan(true);
   return {d:d, tot:tot, active:active, acc:acc, weak:weak, lv:lv, next:next,
-    built:count(st.built), traced:count(st.wstars), hk:count(st.hk), sent:count(st.sent)};
+    built:count(st.built), traced:count(st.wstars), hk:count(st.hk), sent:count(st.sent),
+    skills:SKILLS.map(function(k){ return [k[1], skillScore(k[0])]; }), mist:mistakes()};
+}
+function mistakes(){
+  var m = {}, ex = {};
+  st.att.slice(-60).forEach(function(x){ if (!x[3] && x[4]){ m[x[4]] = (m[x[4]] || 0) + 1; (ex[x[4]] = ex[x[4]] || []).indexOf(x[2]) < 0 && ex[x[4]].push(x[2]); } });
+  return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }).map(function(k){ return [k, m[k], ex[k].slice(-4)]; });
 }
 function reportText(r){
   var t = "Arabic reading progress (" + today() + ")\n";
@@ -778,6 +1042,8 @@ function reportText(r){
   t += "Joined words traced: " + r.traced + "/" + B.length + "\n";
   t += "Quiz accuracy (last " + st.recent.length + "): " + (r.acc === null ? "not enough yet" : Math.round(r.acc*100) + "%") + "\n";
   t += "Words she misses most: " + (r.weak.length ? r.weak.map(function(i){ return word(i) + " (" + st.quiz[i].r + " right, " + st.quiz[i].w + " wrong)"; }).join(", ") : "none") + "\n";
+  t += "Skill scores (first-try correct, last 10 tries): " + r.skills.map(function(k){ return k[0] + " " + (k[1] ? Math.round(k[1].p*100) + "% of " + k[1].n : "not measured yet"); }).join("; ") + "\n";
+  t += "Recent mistake types: " + (r.mist.length ? r.mist.map(function(m){ return (MTYPES[m[0]] || m[0]) + " x" + m[1] + " (" + m[2].join("، ") + ")"; }).join("; ") : "none") + "\n";
   t += "App's suggested next step: " + r.next.why + "\n";
   return t;
 }
@@ -785,6 +1051,12 @@ function drawReport(){
   var r = reportData(), max = 60;
   r.d.forEach(function(x){ if (x[1] > max) max = x[1]; });
   var h = '<div class="next"><b>Suggested next step:</b> ' + esc(r.next.why) + '. The 🌟 button on the home screen takes her there.</div>';
+  if (st.adv) h += '<h2>Latest AI advice <span style="font-weight:normal;color:#6b5d4f;font-size:15px">(' + esc(st.adv[0]) + ')</span></h2><div class="next" style="white-space:pre-wrap;background:#fff">' + esc(st.adv[1]) + '</div>';
+  h += '<h2>Skills <span style="font-weight:normal;color:#6b5d4f;font-size:15px">(right on the first try, last 10 tries each)</span></h2>' + r.skills.map(function(k){
+    var v = k[1], pc = v ? Math.round(v.p*100) : 0;
+    return '<div class="sk"><span>' + esc(k[0]) + '</span><span class="b"><i class="' + (v && pc < 70 ? "low" : "") + '" style="width:' + pc + '%"></i></span><span>' + (v ? pc + "% · " + v.n + " tries" : "not measured yet") + '</span></div>'; }).join("") +
+    '<p style="color:#6b5d4f">Amber means below 70%. The coach sends her to the weakest measured skill. Skills marked "not measured yet" get their own checks in the next update.</p>';
+  h += '<h2>Recent mistakes by type</h2>' + (r.mist.length ? '<ul>' + r.mist.map(function(m){ return '<li>' + esc(MTYPES[m[0]] || m[0]) + ': <b>' + m[1] + '</b> <span class="weak" style="font-size:22px">' + esc(m[2].join(" · ")) + '</span></li>'; }).join("") + '</ul>' : '<p>None yet.</p>');
   h += '<h2>Overview</h2><div class="kpis">' +
     [[r.active, "days practiced"], [mins(r.tot) + " min", "total practice"], [r.built + "/" + B.length, "words built"],
      [r.sent + "/" + S.length, "sentences read"], [r.traced, "joined words traced"],
@@ -801,11 +1073,25 @@ function drawReport(){
        '<div id="gOut" class="next" style="display:none;white-space:pre-wrap;margin-top:12px"></div>';
   h += '<h2>Or ask any AI yourself</h2><p>Copy this summary and paste it into a Claude or Gemini chat.</p>' +
        '<button class="rbtn" id="rCopy">Copy summary</button><textarea class="copy" id="rText" readonly></textarea>';
+  h += '<h2>Backup</h2><p>Her progress lives in this iPad\'s Safari storage. Copy the backup text and keep it in Notes. To restore, paste a backup below and tap Restore.</p>' +
+       '<button class="rbtn" id="bkCopy">Copy backup</button><button class="rbtn" id="bkLoad" style="background:#8a7a68">Restore</button>' +
+       '<textarea class="copy" id="bkText" style="height:90px"></textarea><p id="bkMsg"></p>';
   $("rBody").innerHTML = h;
   $("rText").value = reportText(r);
   try { $("gKey").value = localStorage.getItem(GKEY) || ""; } catch(e){}
   tap($("gForget"), function(){ try { localStorage.removeItem(GKEY); } catch(e){} $("gKey").value = ""; });
   tap($("gAsk"), function(){ askGemini(reportText(r)); });
+  tap($("bkCopy"), function(){
+    var ta = $("bkText"); ta.value = JSON.stringify(st);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, 9999999); document.execCommand("copy"); $("bkMsg").textContent = "Backup copied. Paste it into Notes."; } catch(e){ $("bkMsg").textContent = "Select the text above and copy it."; }
+  });
+  tap($("bkLoad"), function(){
+    var j = null; try { j = JSON.parse($("bkText").value); } catch(e){}
+    if (!j || typeof j !== "object" || !j.days){ $("bkMsg").textContent = "That doesn't look like a backup from this app."; return; }
+    if (!window.confirm("Replace the progress on this iPad with this backup?")) return;
+    try { localStorage.setItem(KEY, JSON.stringify(j)); } catch(e){}
+    location.reload();
+  });
   tap($("rCopy"), function(){
     var ta = $("rText"), ok = false;
     try { ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); ok = document.execCommand("copy"); } catch(e){}
@@ -819,7 +1105,7 @@ tap($("toReport"), function(){ show("report"); drawReport(); });
 var GKEY = "arabicApp.gemini", GAPI = "https://generativelanguage.googleapis.com/v1beta/";
 var PROMPT = "You are a patient adult-literacy teacher advising a family member who helps an elderly woman learn to read Arabic on an iPad app. " +
   "She never went to school. She knows the individual letters but struggles to blend them into words and sentences. " +
-  "The app has: vowel-mark sounds (harakat), build-a-word one syllable at a time, short sentences in 3 levels, tracing joined words, and a listen-and-choose word quiz. " +
+  "The app has: vowel-mark sounds (harakat), build-a-word one syllable at a time, short sentences in 3 levels, tracing joined words, a listen-and-choose word quiz, a missing-letter game, and hear-it-type-it on the iPad Arabic keyboard. It keeps first-try skill scores and classifies mistakes (look-alike letters that differ only in dots, missing or extra letters, hamza/alif/ta marbuta spelling, typing slips). " +
   "Using the progress data below, reply in plain text (no markdown, no asterisks), under 200 words: " +
   "1) one line on how she is doing, 2) three to five concrete things to practise this week, naming app sections and specific words, " +
   "3) one short off-screen activity for the helper to do with her, 4) one very short encouraging sentence in simple Arabic with full vowel marks that the helper can read to her.\n\nProgress data:\n";
@@ -869,7 +1155,9 @@ function askGemini(text){
   try { if (key) localStorage.setItem(GKEY, key); } catch(e){}
   gOut("Asking Gemini…");
   gCall(PROMPT + text, false).then(function(out){
-    gOut(out.replace(/\*\*/g, "") || "Gemini sent an empty answer. Try again.");
+    out = out.replace(/\*\*/g, "");
+    gOut(out || "Gemini sent an empty answer. Try again.");
+    if (out){ st.adv = [today(), out]; save(); }
   }).catch(function(e){ gOut(String(e && e.message || e)); });
 }
 
