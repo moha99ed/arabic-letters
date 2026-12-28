@@ -1,5 +1,5 @@
 // Bump VERSION when any file changes so the iPad picks up the new copy.
-var VERSION = "arabic-v8";
+var VERSION = "arabic-v9";
 var FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
@@ -17,7 +17,8 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   if (new URL(e.request.url).origin !== self.location.origin) return; // never cache AI or other outside calls
   e.respondWith(
-    fetch(e.request).then(function (r) {
+    // no-cache: always ask the server for the newest copy (GitHub Pages lets browsers keep old pages ~10 min)
+    fetch(e.request, { cache: "no-cache" }).then(function (r) {
       var copy = r.clone();
       caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
       return r;
