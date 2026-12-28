@@ -1261,8 +1261,8 @@ tap($("oNext"), function(){ if (coachMode) return goCoach(); oMove(); });
 /* ---------- Practical reading ---------- */
 // [title, picture, lines, questions: [question, [choices], index of the right one]]
 var P = [
- ["قائِمَةُ المُشْتَرَيات", "🛒", ["خُبْز ٢", "حَليب", "بَيْض ١٢", "زَيْت", "تُفّاح ١ كيلو"],
-  [["كَمْ خُبْزًا نَشْتَري؟", ["١", "٢", "٣"], 1], ["ماذا نَشْتَري كيلو؟", ["تُفّاح", "زَيْت", "حَليب"], 0], ["كَمْ بَيْضَةً نَشْتَري؟", ["٦", "١٠", "١٢"], 2]]],
+ ["قائِمَةُ المُشْتَرَيات", "🛒", ["خُبْز 2", "حَليب", "بَيْض 12", "زَيْت", "تُفّاح 1 كيلو"],
+  [["كَمْ خُبْزًا نَشْتَري؟", ["1", "2", "3"], 1], ["ماذا نَشْتَري كيلو؟", ["تُفّاح", "زَيْت", "حَليب"], 0], ["كَمْ بَيْضَةً نَشْتَري؟", ["6", "10", "12"], 2]]],
  ["لافِتات", "🚏", ["صَيْدَلِيَّة", "مَخْبَز", "مَسْجِد", "مُسْتَشْفى", "سوق"],
   [["أَيْنَ نَشْتَري الدَّواء؟", ["مَخْبَز", "صَيْدَلِيَّة", "مَسْجِد"], 1], ["أَيْنَ نَشْتَري الخُبْز؟", ["مَخْبَز", "مُسْتَشْفى", "سوق"], 0], ["أَيْنَ نُصَلّي؟", ["سوق", "صَيْدَلِيَّة", "مَسْجِد"], 2]]],
  ["رِسالَة", "📱", ["السَّلامُ عَلَيْكُم يا أُمّي", "أَنا في الطَّريق", "أَصِلُ السّاعَةَ الخامِسَة", "ابْنَتُكِ سارَة"],
@@ -1324,7 +1324,7 @@ function showDua(intro){
   $("dNext").className = "nav";
   if (intro) say(SAY.dua); else say(t[2][li]);
 }
-function toAr(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+function toAr(n){ return String(n); } // Moroccan usage: digits 0-9
 function dLine(){ var t = Q[st.qt]; return t[2][Math.min(st.ql, t[2].length - 1)]; }
 function dHi(k){ var bs = $("dWords").children; for (var i=0;i<bs.length;i++) bs[i].className = (i === k ? "hi" : ""); }
 function duaDone(){ st.dl[st.qt + "-" + st.ql] = 1; save(); $("dSeen").textContent = "⭐"; $("dNext").className = "nav pulse"; if (coachMode) nextGlow(); }
