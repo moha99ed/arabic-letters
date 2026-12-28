@@ -1,5 +1,5 @@
 // Bump VERSION when any file changes so the iPad picks up the new copy.
-var VERSION = "arabic-v2";
+var VERSION = "arabic-v3";
 var FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
@@ -15,6 +15,7 @@ self.addEventListener("activate", function (e) {
 // Network first (so updates arrive when online), cached copy when offline.
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).origin !== self.location.origin) return; // never cache AI or other outside calls
   e.respondWith(
     fetch(e.request).then(function (r) {
       var copy = r.clone();
